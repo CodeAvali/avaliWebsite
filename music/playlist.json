@@ -3,5 +3,10 @@
         "artist": "alex-morgan", 
         "title": "Lofi Coffee Shop",
         "src": "music/alex-morgan-lofi-coffee-shop.mp3"
+    },
+    {
+        "artist": "@goobydont (on X/Twitter)", 
+        "title": "Hidden King Festive", 
+        "src": "music/HiddenKingFestive.mp3"
     }
 ]

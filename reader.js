@@ -70,15 +70,27 @@
         }
 
     }
-    //] Bind some room navigation buttons 
+    // [4] Bind room navigation buttons
     function initialiseNavigation() {
         const projects = document.getElementById("room-projects");
         const about = document.getElementById("room-about");
-        const journal = document.getElementById("room-journal");
+        const guestbook = document.getElementById("room-guestbook");
 
-        projects.addEventListener("click", () => openTopic("projects"));
-        about.addEventListener("click", () => openTopic("journal", "about-me"));
-        journal.addEventListener("click", () => openTopic("journal"));
+        // [4a] Laptop
+        projects.addEventListener("click", () => {
+            openTopic("projects");
+        });
+
+        // [4b] Starfall
+        about.addEventListener("click", () => {
+            openTopic("journal", "about-me");
+        });
+
+        // [4c] Guestbook
+        guestbook.addEventListener("click", () => {
+            document.getElementById("fluff").checked = true;
+            document.querySelector(".book-link").click();
+        });
     }
 
     // [5] Initialise guestbook navigation

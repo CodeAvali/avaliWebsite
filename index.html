@@ -7,6 +7,15 @@
     <title>CodeAvali</title>
 
     <style>
+        /* [0a] Custom fonts */
+        @font-face {
+            font-family: "Tiny5";
+            src: url("assets/fonts/Tiny5.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -94,6 +103,21 @@
             --accent: #72f5dd;
         }
 
+        /* [3a] Account for fixed music player */
+        .reader {
+            scroll-margin-top: 60px;
+        }
+
+        @media (max-width: 660px) {
+            body {
+                padding-top: 116px;
+            }
+
+            .reader {
+                scroll-margin-top: 100px;
+            }
+        }
+
         /*[4] Landscape layout*/
         @media (orientation: landscape) {
             .layout {
@@ -111,6 +135,10 @@
 
             .layout > * {
                 flex: none;
+            }
+
+            .layout > .sign {
+                height: 80px;
             }
         }
 
@@ -252,44 +280,120 @@
             image-rendering: pixelated; 
         }
 
-        /* [9] Room navigation */ 
+        /* [9] Room navigation */
         .room-nav {
             position: absolute;
-            inset: 0; 
-            z-index: 3; 
+            inset: 0;
+            z-index: 3;
+
+            container-type: size;
             pointer-events: none;
         }
 
+        /* [9a] Shared button properties */
         .room-nav button {
             position: absolute;
 
-            top: calc(100% * 265 / 360);
-            width: calc(100% * 100 / 360);
-            height: calc(100% * 32 / 360);
+            left: var(--x);
+            top: var(--top);
+            bottom: 16%;
+            width: 29%;
 
-            padding: 0; 
+            background: transparent;
             border: none;
-            background: transparent; 
+            padding: 0;
 
             cursor: pointer;
             pointer-events: auto;
+            touch-action: manipulation;
+
+            font-family: "Tiny5", monospace; 
+            font-size: 3.85cqw;
+            font-weight: 400;
+            letter-spacing: 0px;
+            color: #fff8ef;
+
+            text-shadow:
+                0 0.27cqw #24213e,
+                0 0 0.4cqw #24213e,
+                0 0 0.4cqw #24213e;
         }
 
-        /* [9a] Individual button positions */ 
+        /* [9b] Individual button positions */
         #room-projects {
-            left: calc(100% * 20 / 360);
-        }
-        #room-journal {
-            left: calc(100% * 239 / 360);
-        }
-        #room-about {
-            left: calc(100% * 127 / 360);
+            --x: 3%;
+            --top: 46%;
         }
 
-        /* Temporary button boundary visualisation */
-        .room-nav button {
-            background-color: #00ff0033;
-            outline: 1px dashed lime;
+        #room-about {
+            --x: 35.5%;
+            --top: 36%;
+        }
+
+        #room-guestbook {
+            --x: 68%;
+            --top: 44%;
+        }
+
+        /* [9c] Desk text positioning */
+        .room-nav span {
+            position: absolute;
+            inset: auto 0 1.6cqw;
+
+            height: 8.8cqw;
+
+            display: grid;
+            place-items: center;
+        }
+
+        /* [9d] Hover and keyboard highlighting */
+        .room-nav button:is(:hover, :focus-visible) span {
+            color: #83ffec;
+            transform: translateY(-0.5cqw);
+        }
+
+        /* [9e] Pixel arrow above selected object */
+        .room-nav button:is(:hover, :focus-visible)::before {
+            content: "";
+
+            position: absolute;
+            top: -3cqw;
+            left: 45%;
+
+            width: 10%;
+            height: 1.9cqw;
+
+            background: #83ffec;
+
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% 33%,
+                75% 33%,
+                75% 67%,
+                60% 67%,
+                60% 100%,
+                40% 100%,
+                40% 67%,
+                25% 67%,
+                25% 33%,
+                0 33%
+            );
+        }
+
+        /* [9f] Button press feedback */
+        .room-nav button:active span {
+            translate: 0 0.5cqw;
+        }
+
+        /* [9g] Keyboard accessibility */
+        .room-nav button:focus-visible {
+            outline: none;
+        }
+
+        .room-nav button:focus-visible span {
+            outline: 2px solid white;
+            outline-offset: 2px;
         }
 
        .window {
@@ -325,6 +429,7 @@
 
         .room, .reader {
             background-color: #101629;
+            border: 4px double #b69ade;
         }
 
         /* [10] CodeAvali sign */
@@ -380,6 +485,36 @@
 
             image-rendering: pixelated;
             pointer-events: none;
+
+            /* [1] Clip Starfall behind the desk and mug */
+            clip-path: polygon(
+                0% 0%,
+                0% 63.88889%,
+
+                /* Left edge of mug */
+                60.55556% 63.88889%,
+                60.55556% 63.05556%,
+                60.83333% 63.05556%,
+                60.83333% 62.77778%,
+                61.38889% 62.77778%,
+                61.38889% 62.50000%,
+                62.22222% 62.50000%,
+                62.22222% 62.22222%,
+
+                /* Right edge of mug */
+                67.22222% 62.22222%,
+                67.22222% 62.50000%,
+                68.05556% 62.50000%,
+                68.05556% 62.77778%,
+                68.61111% 62.77778%,
+                68.61111% 63.05556%,
+                68.88889% 63.05556%,
+                68.88889% 63.88889%,
+
+                /* Remaining desk */
+                100% 63.88889%,
+                100% 0%
+            );
         }
 
         /* [12a] Guestbook buttons */
@@ -602,14 +737,22 @@
                 <img src="myRender.png" alt="">
             </div>
 
-            <img src="frame.png" class="frame" alt="Window">
+            <img src="alt.png" class="frame" alt="Window">
 
             <canvas id="starfall" width="360" height="360"></canvas>
 
             <nav class="room-nav" aria-label="Room navigation">
-                <button id="room-projects" type="button" aria-label="Projects"></button>
-                <button id="room-about" type="button" aria-label="About"></button>
-                <button id="room-journal" type="button" aria-label="Journal"></button>
+                <button id="room-projects" type="button">
+                    <span>Projects</span>
+                </button>
+
+                <button id="room-about" type="button">
+                    <span>About me</span>
+                </button>
+
+                <button id="room-guestbook" type="button">
+                    <span>Guestbook</span>
+                </button>
             </nav>
         </main>
 
@@ -650,9 +793,10 @@
 
         <!-- [1] Stamp and sticker collection -->
         <footer class="stickers">
-            <button class="copyable" type="button" title="Click to copy Christmas Rem">
-                <img src="assets/stickers/remOrnamentSticker.png"
-                    alt="Copy Christmas Rem">
+            <button class="copyable" type="button"
+                title="Click to copy Christmas Rem"
+                data-sound="assets/remStickerSound.mp3">
+                <img src="assets/stickers/remOrnamentSticker.png" alt="Copy Christmas Rem">
             </button>
         </footer>
         <div id="copy-notification" role="status" aria-live="polite"></div>

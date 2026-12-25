@@ -39,9 +39,32 @@
     }
 
     // [2] Bind all copyable stickers
+    // [2] Bind all copyable stickers
     const stickers = document.querySelectorAll(".stickers .copyable");
 
     for (const sticker of stickers) {
-        sticker.addEventListener("click", () => copySticker(sticker));
+        // [2a] Initialise optional sticker sound
+        const sound = sticker.dataset.sound
+            ? new Audio(sticker.dataset.sound)
+            : null;
+
+        if (sound) {
+            sound.volume = 0.5;
+        }
+
+        // [2b] Play sound and copy sticker
+        sticker.addEventListener("click", () => {
+            if (sound) {
+                const instance = sound.cloneNode();
+
+                instance.volume = 0.3;
+
+                instance.play().catch(error => {
+                    console.warn("Sticker sound failed:", error);
+                });
+            }
+
+            copySticker(sticker);
+        });
     }
 })();
