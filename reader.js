@@ -34,105 +34,172 @@
         }
     }
 
-    // [3]Navigate to a topic and optionally expand an article 
-    function openTopic(topic, articleId = null) {
-        const input = document.getElementById(topic);
-        const reader = document.querySelector(".reader");
+    // [3] Keep one page open across all three tabs.
+    const reader = document.querySelector(".reader");
+    let current = null;
 
-        if (!input) return;
+    function closePage(restoreFocus = true) {
+        if (!current) return;
 
-        //[3a] Selecting the appropriate topic 
-        input.checked = true; 
-
-        const section = reader.querySelector("."+topic);
-
-        // [3b] collapse previously opened articles 
-        for (const article of section.querySelectorAll("details")) {
-            article.open = false; 
-        }
-
-        section.scrollTop = 0; 
-
-        //[3C] Expand a specific article if requested
-        if (articleId) {
-            const article = document.getElementById(articleId);
-
-            if (article) {
-                article.open = true; 
-                
-                section.scrollTop = article.getBoundingClientRect().top - section.getBoundingClientRect().top;
-            }
-        }
-
-        //[3D] bring the reader into view on portrait displays:
-        if (window.matchMedia("(orientation: portrait)").matches) {
-            reader.scrollIntoView({behavior: "smooth", block: "start"});
-        }
-
-    }
-    // [4] Bind room navigation buttons
-    function initialiseNavigation() {
-        const projects = document.getElementById("room-projects");
-        const about = document.getElementById("room-about");
-        const guestbook = document.getElementById("room-guestbook");
-
-        // [4a] Laptop
-        projects.addEventListener("click", () => {
-            openTopic("projects");
-        });
-
-        // [4b] Starfall
-        about.addEventListener("click", () => {
-            openTopic("journal", "about-me");
-        });
-
-        // [4c] Guestbook
-        guestbook.addEventListener("click", () => {
-            document.getElementById("fluff").checked = true;
-            document.querySelector(".book-link").click();
-        });
+        const { section, page, link, scroll } = current;
+        page.classList.remove("active-page");
+        page.dispatchEvent(new Event("readerclose"));
+        section.classList.remove("reading-page");
+        section.scrollTop = scroll;
+        if (restoreFocus) link.focus({ preventScroll: true });
+        current = null;
     }
 
-    // [5] Initialise guestbook navigation
-    function initialiseGuestbook() {
-        const reader = document.querySelector(".reader");
-        const link = reader.querySelector(".book-link");
-        const back = reader.querySelector("#back");
-        const frame = reader.querySelector(".guestbook-frame");
-        const external = reader.querySelector(".book-bar a");
+    function bindPage(link, page) {
+        const section = link.closest("section");
+        const back = page.querySelector(".book-bar button");
+        const frame = page.querySelector(".guestbook-frame");
+        page.classList.add("reader-page");
 
-        if (!link || !back || !frame || !external) return;
+        // [3a] Reuse the listing thumbnail, including CSS sprites.
+        const heading = page.querySelector(".book-bar strong, .book-bar a");
+        if (frame) {
+            heading.textContent = "Guestbook ↗";
+            heading.title = "Open Guestbook in a new tab";
+            heading.setAttribute("aria-label", heading.title);
+        }
+        const icon = link.querySelector(".thumb")?.cloneNode(false);
+        if (icon) {
+            icon.setAttribute("aria-hidden", "true");
+            heading.before(icon);
+        }
 
-        // [5a] Open the guestbook
         link.addEventListener("click", () => {
-            reader.classList.add("reading");
+            closePage(false);
+            current = { section, page, link, scroll: section.scrollTop };
+            section.classList.add("reading-page");
+            page.classList.add("active-page");
+            section.scrollTop = 0;
+            page.lastElementChild.scrollTop = 0;
 
-            if (!frame.hasAttribute("src")) {
-                frame.src = external.href;
+            if (frame && !frame.hasAttribute("src")) {
+                frame.src = page.querySelector(".book-bar a").href;
             }
-
             back.focus({ preventScroll: true });
-
-            if (window.matchMedia("(orientation: portrait)").matches) {
-                reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
+            showReader();
+            page.dispatchEvent(new Event("readeropen"));
         });
 
-        // [5b] Return to the Fluff listing
-        back.addEventListener("click", () => {
-            reader.classList.remove("reading");
-            link.focus({ preventScroll: true });
-        });
+        back.addEventListener("click", () => closePage());
     }
 
-    // [5] Initalise content and navigation 
-    async function initialise() {
-        const containers = document.querySelectorAll("[data-directory]");
+    // [4] Reuse the existing summaries and articles from each directory.
+    function prepareArticle(details) {
+        const summary = details.querySelector(":scope > summary");
+        const article = details.querySelector(":scope > article");
+        if (!summary || !article) return;
 
+        const topic = details.closest("section").getAttribute("aria-label");
+        const title = summary.querySelector("span:last-child")?.firstChild?.textContent.trim() || topic;
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "book-link";
+        if (details.id) link.id = details.id;
+        link.append(...summary.childNodes);
+
+        const page = document.createElement("div");
+        page.innerHTML = '<div class="book-bar"><button type="button"></button><strong></strong></div>';
+        page.querySelector("button").textContent = "↩ Back to " + topic;
+        page.querySelector("strong").textContent = title;
+        page.append(article);
+        details.replaceWith(link, page);
+        bindPage(link, page);
+    }
+
+    // [5] Keep desk shortcuts and tabs in sync.
+    function showReader() {
+        if (window.matchMedia("(orientation: portrait)").matches) {
+            reader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function openTopic(topic, selector) {
+        closePage(false);
+        document.getElementById(topic).checked = true;
+        const section = reader.querySelector("." + topic);
+        section.scrollTop = 0;
+        const link = selector && section.querySelector(selector);
+        if (link) link.click();
+        else showReader();
+    }
+
+    async function initialise() {
+        const containers = reader.querySelectorAll("[data-directory]");
         await Promise.all(Array.from(containers, loadDirectory));
 
-        initialiseNavigation();
-        initialiseGuestbook();
+        const guestbook = reader.querySelector("#guestbook");
+        const link = reader.querySelector('[aria-controls="guestbook"]');
+        if (guestbook && link) bindPage(link, guestbook);
+
+        reader.querySelectorAll("[data-directory] > details").forEach(prepareArticle);
+        reader.querySelector(".topics").addEventListener("change", () => closePage(false));
+        document.getElementById("room-projects").onclick = () => openTopic("projects");
+        document.getElementById("room-about").onclick = () => openTopic("journal", "#about-me");
+        document.getElementById("room-guestbook").onclick = () => openTopic("fluff", '[aria-controls="guestbook"]');
+    
+
+        initialiseNeighbours();
+        setupMarbles();
+
+        if (location.hash === "#marbles") {
+            openTopic("fluff", "#marbles");
+        }
+
+        if (location.hash === "#neighbours") {
+            openTopic("fluff", "#neighbours");
+        }
+    }
+
+    // [6] Link to CodeAvali and swap buttons
+    function initialiseNeighbours() {
+        document.getElementById("share-site").onclick = () => {
+            openTopic("fluff", "#neighbours");
+        };
+
+        const article = reader.querySelector(".neighbourhood");
+
+        if (!article) return;
+
+        // [6a] Guestbook shortcut
+        article.querySelector("#swap").onclick = () => {
+            openTopic("fluff", '[aria-controls="guestbook"]');
+        };
+
+        const fallback = article.querySelector("textarea");
+
+        // [6b] Generate website button HTML
+        for (const button of article.querySelectorAll(".badges button")) {
+            const file = button.parentElement.querySelector("a").getAttribute("href");
+
+            const code = `<a href="https://codeavali.neocities.org/"><img src="${file}" width="88" height="31" alt="CodeAvali"></a>`;
+
+            let timer;
+
+            button.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(code);
+
+                    button.textContent = "Copied!";
+
+                    clearTimeout(timer);
+
+                    timer = setTimeout(() => {
+                        button.textContent = "Copy HTML";
+                    }, 1800);
+
+                } catch {
+                    fallback.hidden = false;
+                    fallback.value = code;
+                    fallback.focus();
+                    fallback.select();
+                }
+            };
+        }
     }
 
     initialise();

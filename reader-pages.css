@@ -1,0 +1,94 @@
+/* [1] Give the active item all the space below the tabs */
+.reader .reader-page {
+    display: none;
+}
+
+.reader > section.reading-page {
+    padding: 0;
+    overflow: hidden;
+}
+
+.reading-page > [data-directory] > :not(.active-page) {
+    display: none;
+}
+
+.reading-page > [data-directory] {
+    height: 100%;
+}
+
+.reader .reader-page.active-page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+}
+
+/* [2] Article scrolling */
+.reader-page > article {
+    overflow: auto;
+    padding: 3cqw 4cqw;
+    overflow-wrap: anywhere;
+}
+
+.reader-page > article > :first-child {
+    margin-top: 0;
+}
+
+.reader-page > article > :last-child {
+    margin-bottom: 0;
+}
+
+.reader-page > article :is(img, video) {
+    max-width: 100%;
+}
+
+.reader-page > article a {
+    color: var(--accent);
+}
+
+/* [2a] Article title */
+.reader-page .book-bar strong {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 3cqw;
+}
+
+.reader-page .book-bar button {
+    flex-shrink: 0;
+}
+
+/* [2b] Listing separators */
+.reader .book-link ~ .book-link {
+    border-top: 1px solid #36405a;
+}
+
+/* [3] Compact directory listing */
+.reader > section:not(.reading-page) {
+    padding-block: 1.5cqw;
+}
+
+/* [3a] Article header icons */
+.reader-page .book-bar .thumb {
+    margin-left: auto;
+    margin-right: 1.5cqw;
+
+    width: clamp(20px, 5.5cqw, 32px);
+    height: clamp(20px, 5.5cqw, 32px);
+
+    background-color: transparent;
+}
+
+/* [3b] Guestbook external link */
+.reader-page .book-bar a {
+    padding-left: 0;
+}
+
+/* [4] Native reader scrollbars */
+@media (forced-colors: none) {
+    .reader > section,
+    .reader-page > article {
+        scrollbar-color: #72f5dd #171e36;
+    }
+}

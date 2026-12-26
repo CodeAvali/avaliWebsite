@@ -1,0 +1,43 @@
+#share-site {
+    padding:0; border:0; background:transparent; cursor:pointer;
+    height: min(80%, 9.4cqw); aspect-ratio:88 / 31;
+    margin-right:auto; position:relative; flex:none;
+}
+#share-site::before { content:"";position:absolute;inset:-10% 0; }
+#share-site:is(:hover,:focus-visible) { outline:2px solid #72f5dd;outline-offset:2px; }
+#share-site img { position:static; display:block; }
+@container (min-width: 660px) { #share-site { height:62px; } }
+@container (min-width: 330px) and (max-width: 354px) { #share-site { height:31px; } }
+.reader .neighbourhood { font-size:clamp(13px,2.7cqw,18px); }
+.neighbourhood h3 { font:400 max(21px,5.2cqw) Tiny5,monospace; color:#72f5dd; margin:0; }
+.neighbourhood p { margin:1.5cqw 0 2.6cqw; }
+.neighbourhood h3:last-of-type { border-top:1px solid #493f65; padding-top:2.3cqw; }
+.badges { display:grid; gap:1.6cqw; }
+.badges > div {
+    background:#191e36;
+    border:1px solid #645780;
+    padding:1.6cqw 2cqw;
+    display:grid;
+    grid-template-columns:auto 1fr 17cqw 19cqw;
+    align-items:center;
+    column-gap:2cqw;
+}
+.badges img { width:min(27cqw,176px); image-rendering:pixelated; }
+.badges strong { font:400 max(17px,3.8cqw) Tiny5,monospace; }
+.reader .badges :is(button,a) { font:bold clamp(11px,2.3cqw,16px) monospace; color:#72f5dd; padding:0; min-height:36px; display:grid; place-items:center; text-decoration:none; }
+.reader .badges button { background:#302b51; border:1px solid #82709f; }
+.reader .badges :is(button,a):hover { color:white; background:#384169; }
+#swap { font:inherit; color:#72f5dd; text-decoration:underline; padding:0; }
+.neighbourhood textarea { background:#101629; color:#f3efff; width:100%; height:8em; }
+@container (max-width:480px) {
+    .badges > div {
+        grid-template-columns:88px 1fr 1.15fr;
+        grid-template-areas:"name save copy" "image save copy";
+        gap:4px 2cqw;
+    }
+    .badges img { grid-area:image; width:88px; }
+    .badges strong { grid-area:name; text-align:center; }
+    .badges a { grid-area:save; }
+    .badges button { grid-area:copy; }
+}
+img.thumb[src="wink.gif"] { object-fit: contain; }

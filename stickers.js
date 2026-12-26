@@ -18,7 +18,7 @@
         const image = button.querySelector("img");
 
         try {
-            const data = fetch(image.src).then(response => {
+            const data = fetch(button.dataset.copy || image.src).then(response => {
                 if (!response.ok) {
                     throw new Error(`HTTP ${response.status}`);
                 }
@@ -32,7 +32,12 @@
                 })
             ]);
 
-            notify("Christmas Rem is going home with you!");
+            if (button.dataset.copy) {
+                const emotion = image.alt.replace(/^Copy Starfall: /, "");
+                notify(`Starfall [${emotion}] copied as PNG!`);
+            } else {
+                notify("Christmas Rem is going home with you!");
+            }
         } catch (error) {
             notify("Copy failed — try right-clicking or holding the image.");
         }
@@ -53,7 +58,17 @@
         }
 
         // [2b] Play sound and copy sticker
-        sticker.addEventListener("click", () => {
+        sticker.addEventListener("click", event => {
+        // [2c] Download the animated GIF
+            if (event.shiftKey && sticker.dataset.copy) {
+                const download = document.createElement("a");
+
+                download.href = sticker.querySelector("img").src;
+                download.download = "";
+                download.click();
+
+                return;
+            }
             if (sound) {
                 const instance = sound.cloneNode();
 

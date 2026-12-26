@@ -1,0 +1,49 @@
+.reader-page > #fall { overflow:hidden; padding:0; display:grid; grid-template-rows:auto minmax(0,1fr); }
+#fall canvas { width:100%; height:100%; image-rendering:pixelated; }
+#fall .key { padding:3cqw 4cqw 2cqw; }
+#fall .day { display:flex; align-items:center; justify-content:space-between; }
+#fall strong { font:normal 5.6cqw Tiny5, monospace; color:#72f5dd; }
+#fall .day span { font:bold 2.95cqw monospace; color:#ffdcab; }
+#fall .days { display:flex; gap:.55cqw; margin:2.3cqw 0 2.6cqw; }
+#fall .days i { flex:1; height:1.2cqw; background:#323454; }
+#fall .days .done { background:#72f5dd; }
+#fall .days .empty { background:#877ba4; }
+#fall .days .now { background:#ffdcab; }
+#fall .day { gap: 2cqw; }
+#fall .months {display:flex;align-items:center;gap:1cqw;}
+#fall .months output {text-align:center;min-width:32cqw;color:#72f5dd;font:400 4.6cqw Tiny5,monospace;}
+#fall .months button {
+    display:grid;place-items:center;
+    width:clamp(30px,7cqw,46px);aspect-ratio:1;
+    padding:0;background:#24233f;color:#72f5dd;border:1px solid #927cbd;
+}
+#fall .months button::before {
+    content:""; width:54%;aspect-ratio:11/9;background:currentColor;
+    clip-path:polygon(0 39%,10% 39%,10% 28%,20% 28%,20% 17%,30% 17%,30% 6%,50% 6%,50% 22%,40% 22%,40% 33%,100% 33%,100% 67%,40% 67%,40% 78%,50% 78%,50% 94%,30% 94%,30% 83%,20% 83%,20% 72%,10% 72%,10% 61%,0 61%);
+}
+#fall .months button:last-child::before {transform:scaleX(-1);}
+#fall .months button:disabled {color:#817c9f;border-color:#524c70;cursor:default;}
+#fall .months button:enabled:hover {border-color:#72f5dd;background:#393353;}
+#fall .day {white-space:nowrap;}
+#fall .day strong {margin-left:auto; color:#f3efff; font:400 4.5cqw Tiny5,monospace;}
+#fall .day span {color:#ffdcab; font:400 4.5cqw Tiny5,monospace;}
+#fall ul {display:grid; grid-template-columns: 1fr 1fr; gap:1.15cqw 5cqw; list-style:none; padding:0; margin:0;}
+#fall li {display:flex; align-items:center;gap:1.35cqw; font:400 3.85cqw Tiny5,monospace;}
+#fall li img {width:4cqw;image-rendering:pixelated;}
+#fall li b {color:#cdc5ea; font-weight:400; margin-left:auto;}
+.reader-page:has(#fall) .book-bar {font:400 max(15px,3.5cqw) Tiny5,monospace;}
+.reader-page:has(#fall) .book-bar strong {font-weight:400;}
+#fall .day {gap:1.2cqw;}
+#fall #speed {
+    font:400 4.2cqw Tiny5,monospace;
+    background:transparent; color:#72f5dd;
+    padding:0; min-width:8cqw; min-height:clamp(30px,7cqw,46px);
+    margin-left:auto;
+}
+#fall #speed:hover {background:#24233f}
+@container(max-width:480px){
+    #fall .months output {min-width:29cqw;font-size:4cqw}
+    #fall .months button {width:clamp(25px,8cqw,30px)}
+    #fall .day strong,#fall .day span {font-size:3.9cqw;}
+    #fall #speed {min-width:9cqw;}
+}
