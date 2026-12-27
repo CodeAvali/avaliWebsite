@@ -1,0 +1,37 @@
+.reader .archive { font-size: clamp(13px, 2.7cqw, 18px); }
+.archive p { margin: 0 0 2.4cqw; }
+.archive nav:not([hidden]) {
+    display: grid;
+    justify-items: start;
+    gap: 1.4cqw;
+}
+.reader .archive nav a {
+    font: 400 max(22px, 4.8cqw)/1.5 Tiny5, monospace;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .14em;
+}
+.reader-page:has(.archive) .book-bar { font-size: clamp(11px, 2.7cqw, 18px); }
+.archive dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 2cqw;
+    align-items: center;
+    margin: 0;
+}
+.archive dd { display: flex; justify-content: flex-end; gap: 3cqw; margin: 0; }
+.archive a { display: inline-block; line-height: max(28px, 4.7cqw); text-underline-offset: .16em; }
+.archive a:hover, .archive a:focus-visible { color: #fff; }
+
+/* [1] Keep previews beside their labels at whole pixel scales. */
+.archive dt { display: flex; align-items: center; gap: 2.5cqw; }
+.archive dt img { flex: none; max-width: 55%; image-rendering: pixelated; height: auto; }
+.archive dd a { min-width: 3ch; text-align: center; }
+@container (min-width: 410px) {
+    .archive dl { row-gap: 1.6cqw; }
+}
+@container (min-width: 580px) {
+    .archive [data-archive="emoticons"] img { width: 80px; }
+    .archive [data-archive="buttons"] img { width: 176px; }
+    .archive [data-archive="stickers"] img { width: 198px; }
+}

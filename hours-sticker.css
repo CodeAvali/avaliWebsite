@@ -1,0 +1,36 @@
+.reader .hours {
+    display:inline-flex;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    align-items:center;
+    vertical-align:middle;
+    gap:1.5cqw;
+    padding:1cqw 1.6cqw;
+    font:400 max(15px,3.75cqw)/1.1 Tiny5,monospace;
+    color:#faf6ff;
+    background:#22233e;
+    border:1px solid color-mix(in srgb,var(--ink) 58%,#242039);
+    box-shadow:0 2px #090b1c, inset 0 -2px #15152a;
+    margin:0.4cqw 0;
+}
+.reader .hours img {width:max(16px,3.6cqw);image-rendering:pixelated}
+.reader .hours span {white-space:nowrap;border-left:1px solid #696080;padding-left:1.6cqw;color:var(--ink)}
+.reader .hours:hover,.reader .hours:focus-visible {background:#343050;border-color:var(--ink);color:white}
+.reader .hours:active {transform:translateY(2px)}
+.reader-page:has(.hours) {position:relative}
+.reader-page > article:has(.hours) {margin-bottom:5cqw}
+.hour-drop {position:absolute;bottom:0;left:0;width:100%;pointer-events:none;image-rendering:pixelated;z-index:2}
+/* [1] Retract the two halves of the actual bottom border. */
+.reader.unlatched {border-bottom-color:transparent;background-clip:padding-box}
+.reader.unlatched::before,.reader.unlatched::after {
+    content:"";position:absolute;bottom:-4px;z-index:3;
+    width:var(--rail);height:4px;background:#101629;
+    box-sizing:border-box;border-bottom:4px double #b69ade;
+    pointer-events:none;
+}
+.reader.unlatched::before {left:0}
+.reader.unlatched::after {right:0}
+.spill {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.spill .hour-drop {bottom:auto}
+.reader.unlatched::before {box-shadow:4px 0 #72f5dd, 4px -3px #72f5dd}
+.reader.unlatched::after {box-shadow:-4px 0 #72f5dd, -4px -3px #72f5dd}

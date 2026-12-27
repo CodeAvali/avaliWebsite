@@ -80,6 +80,18 @@
     background-color: transparent;
 }
 
+/* [3a.1] Preserve journal sticker proportions */
+.reader img.thumb.journal-sticker {
+    aspect-ratio: auto;
+    object-fit: contain;
+    background-color: transparent;
+    image-rendering: auto;
+}
+
+.reader-page .book-bar img.thumb.journal-sticker {
+    width: auto;
+}
+
 /* [3b] Guestbook external link */
 .reader-page .book-bar a {
     padding-left: 0;

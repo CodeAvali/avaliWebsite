@@ -145,6 +145,8 @@
 
         initialiseNeighbours();
         setupMarbles();
+        setupHourStickers(); 
+        initialiseArchive(reader, openTopic, closePage);
 
         if (location.hash === "#marbles") {
             openTopic("fluff", "#marbles");
