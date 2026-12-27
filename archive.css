@@ -35,3 +35,73 @@
     .archive [data-archive="buttons"] img { width: 176px; }
     .archive [data-archive="stickers"] img { width: 198px; }
 }
+
+/* [2] Room renders */
+.archive .pose-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8cqw 4cqw;
+    font-size: clamp(13px, 2.5cqw, 18px);
+}
+
+.pose-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1cqw;
+}
+
+.archive .pose-list dt {
+    flex: 1;
+    gap: 1.4cqw;
+}
+
+.archive .pose-list img {
+    width: 16cqw;
+}
+
+.archive .sheet-file {
+    margin-top: 2.8cqw;
+    border-top: 1px solid #493f65;
+    padding-top: 1.8cqw;
+}
+
+.archive .room-frames img {
+    width: min(48cqw, 360px);
+    background: repeating-conic-gradient(
+        #252d48 0 25%, #1b223a 25% 50%
+    ) 0 0 / 24px 24px;
+}
+
+/* [2a] Smaller reader layouts */
+@container (max-width: 479px) {
+    .archive .pose-list {
+        gap: 1cqw 3cqw;
+    }
+
+    .archive .pose-list img {
+        width: 13cqw;
+    }
+
+    .archive .pose-list dt {
+        gap: 1cqw;
+    }
+
+    .reader-page:has(.archive) .book-bar {
+        font-size: clamp(10px, 3cqw, 12px);
+    }
+}
+
+/* [2b] Particularly narrow reader layouts */
+@container (max-width: 335px) {
+    .reader-page:has(.archive) .book-bar .thumb {
+        display: none;
+    }
+
+    .archive .pose-list {
+        grid-template-columns: 1fr;
+    }
+
+    .archive .pose-list img {
+        width: 18cqw;
+    }
+}
