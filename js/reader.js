@@ -176,7 +176,7 @@
 
         // [6b] Generate website button HTML
         for (const button of article.querySelectorAll(".badges button")) {
-            const file = button.parentElement.querySelector("a").getAttribute("href");
+            const file = button.parentElement.querySelector("a").getAttribute("href").split("/").pop();
 
             const code = `<a href="https://codeavali.neocities.org/"><img src="${file}" width="88" height="31" alt="CodeAvali"></a>`;
 

@@ -2,26 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="google-site-verification" content="aKQ-9dItIirZky-uuEM6J6NVjiX6ByZjveRB8hB_1fs" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>CodeAvali</title>
 
     <!-- [1] Animated favicon -->
     <link id="tab-icon" rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png">
-    <script src="favicon.js" defer></script>
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <script src="js/favicon.js" defer></script>
 
-    <!-- [1] Website metadata -->
+    <!-- [2] Website metadata -->
     <meta name="description" content="Rye's (@CodeAvali) personal website and junk; incl Blender renders, coding projects, blogs and other things. awawawa.">
     <meta name="author" content="CodeAvali">
     <meta name="theme-color" content="#101627">
 
-    <!-- [2] Website icons -->
-    <link rel="icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-
     <!-- [3] Canonical website address -->
     <link rel="canonical" href="https://codeavali.neocities.org/">
+
+    <!-- [3a] Search engine website identity -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CodeAvali",
+        "alternateName": "CodeAvali's personal website",
+        "url": "https://codeavali.neocities.org/"
+    }
+    </script>
 
     <!-- [4] Open Graph -->
     <meta property="og:type" content="website">
@@ -38,23 +46,23 @@
     <meta name="twitter:description" content="Rye's (@CodeAvali) personal website and junk; incl Blender renders, coding projects, blogs and other things. awawawa.">
     <meta name="twitter:image" content="https://codeavali.neocities.org/assets/journal/CodeAvaliPage.png">
 
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="music/player.css">
-    <link rel="stylesheet" href="window.css"> 
-    <link rel="stylesheet" href="reader-pages.css">
-    <link rel="stylesheet" href="neighbours.css">
-    <link rel="stylesheet" href="marbles.css">
-    <link rel="stylesheet" href="hours-sticker.css">
-    <link rel="stylesheet" href="archive.css">
-    <script src="archive.js" defer></script>
-    <script src="marble-parts.js" defer></script>
-    <script src="hours-sticker.js" defer></script>
-    <script src="starfall.js" defer></script>
-    <script src="reader.js" defer></script>
+    <link rel="stylesheet" href="css/window.css">
+    <link rel="stylesheet" href="css/reader-pages.css">
+    <link rel="stylesheet" href="css/neighbours.css">
+    <link rel="stylesheet" href="css/marbles.css">
+    <link rel="stylesheet" href="css/hours-sticker.css">
+    <link rel="stylesheet" href="css/archive.css">
+    <script src="js/archive.js" defer></script>
+    <script src="js/marble-parts.js" defer></script>
+    <script src="js/hours-sticker.js" defer></script>
+    <script src="js/starfall.js" defer></script>
+    <script src="js/reader.js" defer></script>
     <script src="music/player.js" defer></script>
-    <script src="stickers.js" defer></script>
-    <script src="window.js" defer></script>
-    <script src="marbles.js" defer></script>
+    <script src="js/stickers.js" defer></script>
+    <script src="js/window.js" defer></script>
+    <script src="js/marbles.js" defer></script>
 </head>
 
 <body>
@@ -70,13 +78,13 @@
         <main class="room">
 
             <div class="window">
-                <img src="myRender.png" alt="">
+                <img src="assets/room/myRender.png" alt="">
 
                 <canvas id="window-view" width="326" height="194"
                     aria-hidden="true"></canvas>
             </div>
 
-            <img src="alt.png" class="frame" alt="Window">
+            <img src="assets/room/alt.png" class="frame" alt="Window">
 
             <canvas id="starfall" width="360" height="360"></canvas>
 
@@ -98,7 +106,7 @@
             <div class="room-controls">
 
             <button id="share-site" type="button" title="Neighbours · Link to CodeAvali" aria-label="Open Neighbours in Fluff">
-                <img src="midnightCodeAvali.gif" alt="" width="88" height="31">
+                <img src="assets/buttons/midnightCodeAvali.gif" alt="" width="88" height="31">
             </button>
             
                 <select id="scene" aria-label="Window view">
@@ -147,34 +155,34 @@
 
         <!-- [1] Stamp and sticker collection -->
         <footer class="stickers">
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/stargaze.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/stargaze.png"
                 title="Stargaze · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/stargaze.gif" alt="Copy Starfall: Stargaze" width="40" height="32">
+                <img src="assets/emotes/stargaze.gif" alt="Copy Starfall: Stargaze" width="40" height="32">
             </button>
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/glance.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/glance.png"
                 title="Glance · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/glance.gif" alt="Copy Starfall: Glance" width="40" height="32">
+                <img src="assets/emotes/glance.gif" alt="Copy Starfall: Glance" width="40" height="32">
             </button>
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/wink.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/wink.png"
                 title="Wink · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/wink.gif" alt="Copy Starfall: Wink" width="40" height="32">
+                <img src="assets/emotes/wink.gif" alt="Copy Starfall: Wink" width="40" height="32">
             </button>
             <button class="copyable" type="button"
                 title="Click to copy Christmas Rem"
-                data-sound="assets/remStickerSound.mp3">
+                data-sound="assets/sounds/remStickerSound.mp3">
                 <img src="assets/stickers/remOrnamentSticker.png" alt="Copy Christmas Rem">
             </button>
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/sleepy.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/sleepy.png"
                 title="Sleepy · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/sleepy.gif" alt="Copy Starfall: Sleepy" width="40" height="32">
+                <img src="assets/emotes/sleepy.gif" alt="Copy Starfall: Sleepy" width="40" height="32">
             </button>
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/sleepy-zzz.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/sleepy-zzz.png"
                 title="Sleepy Zzz · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/sleepy-zzz.gif" alt="Copy Starfall: Sleepy Zzz" width="40" height="32">
+                <img src="assets/emotes/sleepy-zzz.gif" alt="Copy Starfall: Sleepy Zzz" width="40" height="32">
             </button>
-            <button class="copyable emote" type="button" data-copy="starfall-emotes/asleep.png"
+            <button class="copyable emote" type="button" data-copy="assets/emotes/asleep.png"
                 title="Asleep · Click to copy PNG · Shift-click to save GIF">
-                <img src="starfall-emotes/asleep.gif" alt="Copy Starfall: Asleep" width="40" height="32">
+                <img src="assets/emotes/asleep.gif" alt="Copy Starfall: Asleep" width="40" height="32">
             </button>
         </footer>
         <div id="copy-notification" role="status" aria-live="polite"></div>

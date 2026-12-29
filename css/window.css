@@ -49,7 +49,7 @@
 .room-controls a {
     aspect-ratio: 1;
 
-    background: #24233f url("assets/icons/github.svg")
+    background: #24233f url("../assets/icons/github.svg")
         center / 62% no-repeat;
 }
 

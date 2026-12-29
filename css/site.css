@@ -1,7 +1,7 @@
  /* [0a] Custom fonts */
  @font-face {
      font-family: "Tiny5";
-     src: url("assets/fonts/Tiny5.ttf") format("truetype");
+     src: url("../assets/fonts/Tiny5.ttf") format("truetype");
      font-weight: 400;
      font-style: normal;
      font-display: swap;
@@ -244,17 +244,17 @@
  }
 
  .sprite {
-     background-image: url("Starfall-256.webp");
+     background-image: url("../assets/room/Starfall-256.webp");
      background-size: 2057.143% 1600%;
      background-position: 0.73% top;
  }
 
  .window-view {
-     background-image: url("myRender.png");
+     background-image: url("../assets/room/myRender.png");
  }
 
  .site {
-     background-image: url("frame.png");
+     background-image: url("../assets/room/frame.png");
  }
 
  .reader h2 {

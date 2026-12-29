@@ -40,4 +40,4 @@
     .badges a { grid-area:save; }
     .badges button { grid-area:copy; }
 }
-img.thumb[src="wink.gif"] { object-fit: contain; }
+img.thumb[src="assets/emotes/wink.gif"] { object-fit: contain; }

@@ -34,7 +34,7 @@
 
     sheet.onerror = () => console.error(`Failed to load spritesheet`);
 
-    sheet.src = "Starfall-256.webp";
+    sheet.src = "assets/room/Starfall-256.webp";
 })();
 
 
