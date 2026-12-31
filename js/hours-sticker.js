@@ -58,19 +58,19 @@ function setupHourStickers() {
         let floor = 0, gap = 0, hold = 0;
         function position() {
             const rect = article.getBoundingClientRect();
-            const size = reader.clientWidth / width;
+            const size = page.clientWidth / width;
             canvas.style.left = rect.left + 'px';
             canvas.style.top = rect.top + 'px';
-            canvas.style.width = reader.clientWidth + 'px';
+            canvas.style.width = page.clientWidth + 'px';
             canvas.style.height = canvas.height * size + 'px';
         }
         function resize() {
             if (!page.offsetWidth) return;
             spill.hidden = false;
             const previous = floor;
-            floor = Math.round((page.clientHeight - article.offsetTop) * width / reader.clientWidth);
+            floor = Math.round((page.clientHeight - article.offsetTop) * width / page.clientWidth);
             canvas.width = width;
-            canvas.height = floor + Math.ceil(innerHeight * width / reader.clientWidth);
+            canvas.height = floor + Math.ceil(innerHeight * width / page.clientWidth);
             for (const ball of balls) ball.y += floor - previous;
             position();
             draw();
@@ -263,5 +263,7 @@ function setupHourStickers() {
             counted.clear();totals.fill(0);summarised=false;});
         window.addEventListener('scroll',()=>{if (!spill.hidden) position()},{passive:true});
         window.addEventListener('resize',resize);
+        // [2a] Expanding the reader changes the page size without resizing the window.
+        new ResizeObserver(resize).observe(page);
     }
 }

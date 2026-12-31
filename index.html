@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="css/marbles.css">
     <link rel="stylesheet" href="css/hours-sticker.css">
     <link rel="stylesheet" href="css/archive.css">
+    <link rel="stylesheet" href="css/reading-mode.css">
     <script src="js/archive.js" defer></script>
     <script src="js/marble-parts.js" defer></script>
     <script src="js/hours-sticker.js" defer></script>
@@ -63,6 +64,7 @@
     <script src="js/stickers.js" defer></script>
     <script src="js/window.js" defer></script>
     <script src="js/marbles.js" defer></script>
+    <script src="js/reading-mode.js" defer></script>
 </head>
 
 <body>
@@ -138,6 +140,12 @@
                 <label>
                     <input type="radio" name="topic" id="fluff" checked>Fluff
                 </label>
+                <button type="button" id="expand-reader" title="Expand reader" aria-label="Expand reader" aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 10V3H10 M14 3H21V10 M21 14V21H14 M10 21H3V14"/>
+                        <path d="M3 9H9V3 M15 3V9H21 M21 15H15V21 M9 21V15H3"/>
+                    </svg>
+                </button>
             </fieldset>
 
             <section class="projects" aria-label="Projects">

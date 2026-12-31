@@ -1,0 +1,72 @@
+/* [1] Keep the toggle in the tab strip on every page. */
+.topics { grid-template-columns: repeat(3, minmax(0, 1fr)) clamp(44px, 10cqw, 66px); }
+.reader #expand-reader {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: #191f39;
+    border: 1px solid #b69ade;
+    padding: 0;
+}
+.reader #expand-reader:is(:hover,:focus-visible) { background: #343353; color: white; }
+#expand-reader[aria-expanded="false"] path:last-child,
+#expand-reader[aria-expanded="true"] path:first-child { display: none; }
+
+/* [2] Frame the tall reader with the existing aurora video. */
+html:has(.reader.expanded) { overflow: hidden; }
+body:has(.reader.expanded) :is(.layout > :not(.reader), #player) {
+    visibility: hidden;
+}
+body:has(.reader.expanded) #background-video {
+    position: fixed;
+    height: 100dvh;
+}
+.reader.expanded {
+    --edge: clamp(8px, 2.5vmin, 28px);
+    position: fixed;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    margin: auto;
+    width: min(888px, 100% - 2 * var(--edge) - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height: calc(100dvh - 2 * var(--edge) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    aspect-ratio: auto;
+    z-index: 10001;
+}
+body:has(.reader.expanded) .spill { z-index: 10002; }
+.reader.expanded > section, .reader.expanded .topics {
+    container-type: inline-size;
+    background: #101629;
+
+}
+.expanded .topics { grid-template-columns: repeat(3, minmax(0,1fr)) clamp(44px, 9vw, 60px); }
+.expanded .topics label { min-height:clamp(44px, 8dvh, 60px); font-size:clamp(13px, 3.6cqw, 18px); }
+.reader.expanded > section { font-size: clamp(16px, 2.3vw, 18px); }
+.reader.expanded > section:not(.reading-page) { padding: 0 clamp(16px,4vw,42px); }
+.expanded .book-link { font-size: clamp(16px,3cqw,20px); padding: min(3cqw,20px) 0; }
+.expanded .book-link .thumb { width: min(18cqw,96px); }
+.expanded .book-link small { font-size: clamp(13px,2.6cqw,16px); }
+.expanded .reader-page > article:not(#fall,.archive,.neighbourhood) {
+    line-height: 1.65;
+    padding: clamp(16px,4cqw,36px) clamp(16px,5cqw,48px);
+    text-wrap: pretty;
+}
+.expanded .reader-page article :is(p,li) { line-height: 1.65; }
+.expanded article li + li { margin-top: .35em; }
+.expanded article :is(ul,ol):not(#fall ul) { padding-inline-start: 1.5em; }
+.expanded article h3 { color: var(--accent); font-size: 1.3em; line-height: 1.3; }
+.expanded .reader-page .hours { font-size:clamp(16px,3.75cqw,22px); }
+.expanded .hours img { width: min(5cqw,24px); }
+.expanded .reader-page > article:has(.hours) { margin-bottom: 42px; }
+.expanded .book-bar { font-size:clamp(12px,3cqw,16px); }
+.expanded .reader-page:has(#fall) { max-width:min(100%, 135dvh); width:100%; margin:auto; }
+@media (max-height:500px) {
+    .expanded .reader-page:has(#fall) { container-type:inline-size; }
+}
+.reader-page article iframe { max-width: 100%; }
+.expanded .reader-page > article { overscroll-behavior: contain; }
+.expanded .reader-page > article:not(#fall,.archive,.neighbourhood) > h3:first-child {
+    font-family: Tiny5, monospace;
+    font-size: clamp(26px, 4.8cqw, 38px);
+    font-weight: 400;
+    line-height: 1.12;
+    margin-bottom: .65em;
+}

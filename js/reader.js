@@ -42,6 +42,9 @@
         if (!current) return;
 
         const { section, page, link, scroll } = current;
+        if (section.classList.contains("journal") && location.hash === "#journal/" + link.id) {
+            history.replaceState(null, "", location.pathname + location.search);
+        }
         page.classList.remove("active-page");
         page.dispatchEvent(new Event("readerclose"));
         section.classList.remove("reading-page");
@@ -72,6 +75,10 @@
         link.addEventListener("click", () => {
             closePage(false);
             current = { section, page, link, scroll: section.scrollTop };
+            if (section.classList.contains("journal") && link.id) {
+                const hash = "#journal/" + link.id;
+                if (location.hash !== hash) history.pushState(null, "", hash);
+            }
             section.classList.add("reading-page");
             page.classList.add("active-page");
             section.scrollTop = 0;
@@ -128,6 +135,23 @@
         else showReader();
     }
 
+    // [5a] Resolve shared links after the journal entries have loaded.
+    function routeJournal() {
+        const prefix = "#journal/";
+        if (!location.hash.startsWith(prefix)) {
+            if (current?.section.classList.contains("journal")) closePage(false);
+            return;
+        }
+
+        const id = location.hash.slice(prefix.length);
+        const link = document.getElementById(id);
+        if (!link?.matches(".reader .journal .book-link")) {
+            openTopic("journal");
+            return;
+        }
+        if (current?.link !== link) openTopic("journal", "#" + CSS.escape(id));
+    }
+
     async function initialise() {
         const containers = reader.querySelectorAll("[data-directory]");
         await Promise.all(Array.from(containers, loadDirectory));
@@ -147,6 +171,8 @@
         setupMarbles();
         setupHourStickers(); 
         initialiseArchive(reader, openTopic, closePage);
+        window.addEventListener("hashchange", routeJournal);
+        routeJournal();
 
         if (location.hash === "#marbles") {
             openTopic("fluff", "#marbles");
